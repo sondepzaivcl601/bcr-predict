@@ -1,0 +1,22 @@
+{
+  "name": "baccarat-api",
+  "version": "1.0.0",
+  "description": "Baccarat API - Render deploy",
+  "main": "bcr.py",
+  "scripts": {
+    "start": "gunicorn --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:$PORT bcr:app",
+    "dev": "python bcr.py",
+    "pm2": "pm2 start bcr.py --name baccarat-api --interpreter python3",
+    "pm2:stop": "pm2 stop baccarat-api",
+    "pm2:restart": "pm2 restart baccarat-api",
+    "pm2:logs": "pm2 logs baccarat-api",
+    "pm2:delete": "pm2 delete baccarat-api"
+  },
+  "keywords": ["baccarat", "api", "flask", "render"],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {}
+}
